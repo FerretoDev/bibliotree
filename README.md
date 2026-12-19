@@ -1,116 +1,104 @@
-# 📚 Biblioteca UCR — Recinto de Grecia
+# 📚 Biblioteca UCR · Recinto de Grecia
 
-Sistema de gestión de biblioteca desarrollado en Python para el curso de **Estructuras de Datos** de la Universidad de Costa Rica. Este proyecto implementa estructuras de datos avanzadas (Árboles y Tablas Hash) sin el uso de librerías externas para la lógica fundamental.
+**Sistema de gestión de biblioteca con escritorio en Tkinter, construido sobre estructuras de datos implementadas desde cero:** árbol AVL, árbol rojinegro y tabla hash con encadenamiento.
 
-> **Integrantes:** Marcos Ferreto Estrada · Paulo Anchía Correás  
-> **Entrega:** Viernes 26 de junio, antes de las 17:00 horas.  
+Sin librerías para la lógica central: el balanceo, las rotaciones, el hashing y la resolución de colisiones están escritos a mano y probados.
+
+![Python](https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white)
+![Tkinter](https://img.shields.io/badge/GUI-Tkinter%20%2F%20ttk-2b5b84)
+![uv](https://img.shields.io/badge/deps-uv-DE5FE9)
+![License](https://img.shields.io/badge/license-Apache--2.0-blue)
+
+<p align="center">
+  <img src="docs/img/tab_libros.png" alt="Pestaña de libros: catálogo listado en inorden desde el árbol AVL" width="760">
+</p>
+
+<table>
+  <tr>
+    <td><img src="docs/img/tab_estudiantes.png" alt="Pestaña de estudiantes (tabla hash)"></td>
+    <td><img src="docs/img/tab_prestamos.png" alt="Pestaña de préstamos (árbol rojinegro)"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Estudiantes · tabla hash</sub></td>
+    <td align="center"><sub>Préstamos · árbol rojinegro</sub></td>
+  </tr>
+</table>
 
 ---
 
-## 🎯 Cumplimiento de la Rúbrica del Proyecto
+## Qué hace
 
-El proyecto ha sido implementado y verificado en su totalidad según las especificaciones del documento `ProyectoProgramado.pdf`. 
+- **Catálogo de libros:** alta, búsqueda por código, título o autor, listado ordenado y eliminación.
+- **Registro de estudiantes:** alta, búsqueda por carnet, nombre o carrera y eliminación.
+- **Préstamos y devoluciones:** préstamos a 15 días con fecha de vencimiento calculada; un libro prestado no se puede volver a prestar.
+- **Integridad de datos:** no se puede borrar un libro que está prestado ni un estudiante con préstamos pendientes.
+- **Persistencia:** todo se guarda en archivos planos y se recarga al abrir la aplicación.
 
-| Requisito (Rúbrica) | Estado | Detalles de Implementación |
-|---------------------|:---:|----------------------------|
-| **Archivos .xml** | ✅ | Los datos se almacenan y persisten correctamente en `libros.xml`, `estudiantes.xml` y `prestamos.xml`, separados por `%`. Gestionado por `XMLManager`. |
-| **Árbol Binario (AVL)** | ✅ | Estructura principal para almacenar `Libro`s. Se balancea automáticamente y ordena los registros por código de libro. |
-| **Tabla Hash** | ✅ | Estructura para almacenar `Estudiante`s. Resuelve colisiones de llaves mediante encadenamiento (Listas Enlazadas). Llave: *Carnet*. |
-| **Árbol Rojinegro** | ✅ | Estructura para controlar los `Prestamo`s. Garantiza balanceo estricto por color y rotaciones. Clave de orden: *Código de préstamo (4 dígitos)*. |
-| **Búsquedas** | ✅ | Búsquedas de libros (código, autor, título) en O(log n) o recorrido. Búsquedas de estudiantes (carnet, nombre, carrera) en O(1) u O(n). |
-| **Carga / Eliminación** | ✅ | Eliminación segura implementada en `GestorEliminacion`. **No se elimina** un libro prestado ni un estudiante con deudas. |
-| **Préstamos** | ✅ | Lógica en `SistemaPrestamos`. Asigna préstamos por 15 días, previene que un libro prestado se vuelva a prestar. |
-| **Interfaz Gráfica** | ✅ | Creada nativamente con `tkinter`. Incluye barras de estado, notificaciones, text-placeholders y visualización de árboles *in-orden*. (Optando a los +10 pts extra). |
-| **Documentación Interna** | ✅ | Todas las funciones y clases incluyen el encabezado con los nombres de los integrantes, parámetros, retornos y descripción explícita del algoritmo. |
-| **Documentación Externa** | ✅ | Documento `main.pdf` en la carpeta `docs/informe` generado en LaTeX, con conclusiones, problemas y referencias en APA. |
+## Por qué cada estructura
 
----
+| Entidad | Estructura | Clave | Por qué |
+| :--- | :--- | :--- | :--- |
+| Libros | **Árbol AVL** | Código del libro | Búsqueda, inserción y eliminación en O(log n) y recorrido inorden ya ordenado para el catálogo. |
+| Estudiantes | **Tabla hash** con listas enlazadas | Carnet | Acceso promedio O(1) por carnet; las colisiones se resuelven por encadenamiento. |
+| Préstamos | **Árbol rojinegro** | Código de préstamo | Balanceo con menos rotaciones que el AVL en un conjunto que cambia mucho (préstamos y devoluciones). |
 
-## 🚀 Requisitos previos e Instalación
+Las búsquedas por campos que no son la clave (autor, título, nombre, carrera) recorren la estructura completa, en O(n).
 
-1. **Python 3.12+**
-2. **uv** (Gestor de dependencias ultrarrápido):
-   - Linux/macOS: `curl -LsSf https://astral.sh/uv/install.sh | sh`
-   - Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
+## Ejecutar
 
-### Configuración
+Requiere Python 3.12+ y [uv](https://docs.astral.sh/uv/).
+
 ```bash
-# 1. Clonar el repositorio
 git clone https://github.com/FerretoDev/biblioteca-ucr-grecia.git
 cd biblioteca-ucr-grecia
-
-# 2. Instalar dependencias
 uv sync
-```
-
-### Ejecutar la Aplicación
-```bash
 uv run main.py
-# O usando Python puro:
-python main.py
 ```
 
----
-
-## 📂 Estructura del Proyecto
-
-```text
-biblioteca-ucr-grecia/
-├── main.py                          ← Punto de entrada (Lanza la GUI)
-├── pyproject.toml                   ← Configuración de entorno (uv)
-├── datos/
-│   ├── libros.xml                   ← Almacenamiento plano delimitado (%)
-│   ├── estudiantes.xml              
-│   └── prestamos.xml                
-├── estructura_datos/
-│   ├── arbol_avl/arbol_avl.py       ← Maneja la inserción/búsqueda de Libros
-│   ├── arbol_rojinegro/arbol_rojinegro.py ← Maneja préstamos por código
-│   └── tabla_hash/                  
-│       ├── tabla_hash.py            ← Tablas hash - Implemetada como una un arreglo de arreglos, 
-│       └── lista.py                 ← Lista enlazada para colisiones
-├── clases/
-│   ├── libro.py                     ← Modelo Entidad Libro
-│   ├── estudiante.py                ← Modelo Entidad Estudiante
-│   └── prestamo.py                  ← Modelo Entidad Prestamo
-├── gui/
-│   ├── interfaz.py                  ← Capa visual (Tkinter y ttk)
-│   ├── xml_manager.py               ← Serializador/Deserializador (Persistencia)
-│   ├── sistema_prestamos.py         ← Reglas de negocio (Préstamos a 15 días)
-│   └── gestor_eliminacion.py        ← Validaciones de borrado (Dependencias)
-└── ...                              ← Otras carpetas
-```
-
----
-
-## 💾 Formato de Archivos (Persistencia)
-
-A pesar de tener extensión `.xml`, los archivos se comportan como archivos planos con campos delimitados por el carácter porcentaje (`%`), cumpliendo exactamente la especificación del curso.
-
-**libros.xml** (Código % Autor % Título % Año % Editorial % Área)
-```text
-1001%Silvia Guardi%Estructuras de Datos%2006%MCGrawHill%Computación
-```
-
-**estudiantes.xml** (Carnet % Nombre % Carrera % Teléfono % Correo % Dirección)
-```text
-1001%Ana García%Informática%8888-1111%ana@ucr.ac.cr%Grecia
-```
-
-**prestamos.xml** (Cod. Préstamo % Cod. Libro % Carnet % Fecha de Préstamo)
-```text
-1000%1001%1001%2026-06-20
-```
-
----
-
-## 🤝 Flujo de Colaboración Git
-
-Para futuras adiciones, se sigue una convención estricta:
+Pruebas:
 
 ```bash
-git pull origin main
-git checkout -b feature/nombre-tarea
-git add .
-git commit -m "feat: descripción"  # Usar feat, fix, docs, refactor
-git push origin feature/nombre-tarea
+uv run pytest test                          # tabla hash
+uv run python test/test_arbol_rojinegro.py  # propiedades del árbol rojinegro
+uv run python test/test_sistema_prestamos.py
 ```
+
+> Las pruebas de préstamos escriben en `datos/`. Si querés conservar los datos de ejemplo, restauralos con `git checkout -- datos/`.
+
+## Estructura
+
+```text
+estructura_datos/
+├── arbol_avl/           # inserción, 4 rotaciones, eliminación, búsquedas
+├── arbol_rojinegro/     # inserción con recoloreo, eliminación con reparación
+└── tabla_hash/          # función hash + listas enlazadas para colisiones
+clases/                  # Libro, Estudiante, Prestamo
+gui/
+├── interfaz.py          # interfaz Tkinter/ttk
+├── sistema_prestamos.py # reglas de negocio de préstamos
+├── gestor_eliminacion.py# validaciones antes de borrar
+└── xml_manager.py       # lectura y escritura de datos
+datos/                   # libros, estudiantes y préstamos de ejemplo
+docs/                    # informe técnico y guía de usuario (LaTeX → PDF)
+```
+
+### Formato de datos
+
+Los archivos de `datos/` tienen extensión `.xml` (requisito del curso), pero son texto plano con campos separados por `%`:
+
+```text
+libros.xml       1001%Silvia Guardi%Estructuras de Datos%2006%MCGrawHill%Computación
+estudiantes.xml  1001%Ana García%Informática%8888-1111%ana@ucr.ac.cr%Grecia
+prestamos.xml    1000%1001%1001%2026-06-20
+```
+
+## Documentación
+
+- [Informe técnico (PDF)](docs/informe/informe.pdf): diseño, problemas encontrados y conclusiones.
+- [Guía de usuario (PDF)](<docs/guia de usuario/guia usuario.pdf>)
+
+## Contexto
+
+Proyecto programado del curso **Estructuras de Datos**, Universidad de Costa Rica, Sede de Occidente, Recinto de Grecia (I Ciclo 2026).
+
+**Autores:** Marcos Ferreto Estrada ([@FerretoDev](https://github.com/FerretoDev)) · Paulo Anchía Correás

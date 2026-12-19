@@ -14,8 +14,8 @@ from clases.prestamo import Prestamo
 from estructura_datos.arbol_avl.arbol_avl import ArbolAVL
 from estructura_datos.arbol_rojinegro.arbol_rojinegro import ArbolRojinegro
 from estructura_datos.tabla_hash.tabla_hash import TablaHash
-from xml_manager import XMLManager
-from sistema_prestamos import SistemaPrestamos
+from gui.xml_manager import XMLManager
+from gui.sistema_prestamos import SistemaPrestamos
 
 
 def construir_sistema():
