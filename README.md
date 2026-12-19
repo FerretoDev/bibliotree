@@ -1,6 +1,6 @@
-# 📚 Biblioteca UCR · Recinto de Grecia
+# 🌳 Bibliotree
 
-**Sistema de gestión de biblioteca con escritorio en Tkinter, construido sobre estructuras de datos implementadas desde cero:** árbol AVL, árbol rojinegro y tabla hash con encadenamiento.
+**Sistema de gestión para la biblioteca de la UCR, Recinto de Grecia con escritorio en Tkinter, construido sobre estructuras de datos implementadas desde cero:** árbol AVL, árbol rojinegro y tabla hash con encadenamiento.
 
 Sin librerías para la lógica central: el balanceo, las rotaciones, el hashing y la resolución de colisiones están escritos a mano y probados.
 
@@ -49,8 +49,8 @@ Las búsquedas por campos que no son la clave (autor, título, nombre, carrera) 
 Requiere Python 3.12+ y [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone https://github.com/FerretoDev/biblioteca-ucr-grecia.git
-cd biblioteca-ucr-grecia
+git clone https://github.com/FerretoDev/bibliotree.git
+cd bibliotree
 uv sync
 uv run main.py
 ```

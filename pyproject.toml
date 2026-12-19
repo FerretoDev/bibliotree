@@ -1,5 +1,5 @@
 [project]
-name = "biblioteca-ucr-grecia"
+name = "bibliotree"
 version = "0.1.0"
 description = "Library management system (Tkinter) built on hand-written AVL tree, red-black tree and hash table"
 readme = "README.md"
