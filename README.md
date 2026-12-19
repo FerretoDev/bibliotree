@@ -1,6 +1,6 @@
 # 🌳 Bibliotree
 
-**Sistema de gestión para la biblioteca de la UCR, Recinto de Grecia con escritorio en Tkinter, construido sobre estructuras de datos implementadas desde cero:** árbol AVL, árbol rojinegro y tabla hash con encadenamiento.
+**Sistema de gestión para la biblioteca de la UCR, Recinto de Grecia: app de escritorio en Tkinter construida sobre estructuras de datos implementadas desde cero:** árbol AVL, árbol rojinegro y tabla hash con encadenamiento.
 
 Sin librerías para la lógica central: el balanceo, las rotaciones, el hashing y la resolución de colisiones están escritos a mano y probados.
 
